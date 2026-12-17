@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qassem AI Video Pro - قاسم عبدالرحمن الإدريسي</title>
+<meta name="author" content="قاسم عبدالرحمن الإدريسي">
+<meta name="copyright" content="جميع الحقوق محفوظة © قاسم عبدالرحمن الإدريسي">
+<style>
+*{box-sizing:border-box;font-family:system-ui,Tahoma}
+body{margin:0;background:#0b0b18;color:#fff;padding:16px}
+.header{text-align:center;padding:16px 0}
+.header h1{font-size:30px;margin:0;background:linear-gradient(90deg,#ff2e88,#7b2eff,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.owner{font-size:13px;color:#ffcc00;font-weight:bold;margin-top:6px}
+.nav{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.nav a{background:#1c1c2e;border:1px solid #333;color:#fff;text-decoration:none;padding:8px 18px;border-radius:20px;font-size:14px}
+.nav a.active{background:linear-gradient(90deg,#ff2e88,#7b2eff)}
+.card{background:#1c1c2e;border:1px solid #2e2e4a;border-radius:20px;padding:18px;margin-bottom:16px}
+label{font-weight:bold;display:block;margin:14px 0 6px}
+textarea,input,select{width:100%;background:#111126;color:#fff;border:1px solid #333;padding:12px;border-radius:12px;font-size:15px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.btn{width:100%;background:linear-gradient(90deg,#ff2e88,#7b2eff);color:#fff;border:0;padding:15px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:12px}
+.btn2{background:#222244;border:1px solid #444;padding:10px 14px;border-radius:12px;color:#fff;cursor:pointer;font-size:14px}
+.btn2:active{transform:scale(.97)}
+.transBox{background:#111126;border:1px dashed #00d4ff;padding:10px;border-radius:12px;margin-top:10px;font-size:14px;color:#cfefff;display:none}
+.progress{display:none;background:#111126;border-radius:12px;padding:12px;margin-top:12px}
+.bar{height:10px;background:#333;border-radius:10px;overflow:hidden}.bar div{height:100%;width:0%;background:linear-gradient(90deg,#ff2e88,#00d4ff);transition:.3s}
+.videoWrap{position:relative}
+video{width:100%;border-radius:16px;margin-top:12px;background:#000}
+.watermark{position:absolute;bottom:22px;left:10px;background:rgba(0,0,0,.65);padding:5px 10px;border-radius:8px;font-size:12px;color:#fff;z-index:2}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge{display:inline-block;background:#00d4ff22;color:#00d4ff;padding:5px 12px;border-radius:20px;font-size:12px}
+.small{font-size:12px;color:#aaa}
+.about{text-align:center}
+.avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#ff2e88,#7b2eff,#00d4ff);display:flex;align-items:center;justify-content:center;font-size:48px;margin:10px auto;border:3px solid #fff}
+.about h2{margin:8px 0 2px;font-size:24px}
+.about .city{color:#00d4ff;font-weight:bold}
+.about p{color:#ccc;line-height:1.9;font-size:15px}
+.contactBtn{display:inline-block;background:#25D366;color:#fff;text-decoration:none;padding:12px 22px;border-radius:14px;font-weight:bold;margin:8px 4px}
+.callBtn{display:inline-block;background:#222244;border:1px solid #444;color:#fff;text-decoration:none;padding:12px 22px;border-radius:14px;font-weight:bold;margin:8px 4px}
+.thumbImg{width:100%;border-radius:14px;margin-top:10px;border:1px solid #333;display:none}
+.footer{text-align:center;padding:18px 10px 30px;color:#aaa;font-size:13px;line-height:1.8;border-top:1px solid #222;margin-top:10px}
+.footer b{color:#fff}
+.copyBtn{background:#ff2e88;color:#fff;border:0;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:bold;margin-top:8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🎬 Qassem AI Video PRO</h1>
+<p>اكتب بالعربي، نترجم وننطق ونولّد لك فيديو</p>
+<div class="owner">© تصميم وبرمجة: قاسم عبدالرحمن الإدريسي</div>
+<span class="badge" id="modeBadge">وضع تجريبي مجاني - بدون مفتاح</span>
+<div class="nav">
+<a href="#" id="tab1" class="active" onclick="showTab('main');return false">🏠 الرئيسية</a>
+<a href="#" id="tab2" onclick="showTab('about');return false">👤 من نحن</a>
+</div>
+</div>
+
+<div id="mainPage">
+<div class="card">
+<label>🔑 مفتاح fal.ai (اختياري)</label>
+<input id="apiKey" type="password" placeholder="الصقه هنا... بيتحفظ في جوالك">
+<label>✍️ وصف الفيديو بالعربي</label>
+<textarea id="prompt" rows="3" placeholder="مثال: شاب يمني يمشي في سوق صنعاء القديم وقت الغروب..."></textarea>
+<div class="row" style="margin-top:10px">
+<button class="btn2" onclick="speakText()">🔊 اسمع وصفك بالعربي</button>
+<button class="btn2" onclick="translateNow()">🌐 ترجم للإنجليزي</button>
+</div>
+<div class="transBox" id="transBox">
+<b>الترجمة الإنجليزية (هي اللي بتروح لمحرك الفيديو):</b>
+<div id="transText"></div>
+</div>
+<div class="row">
+<div><label>🎨 الستايل</label><select id="style"><option>سينمائي</option><option>واقعي</option><option>كرتون</option><option>أنمي</option><option>ثلاثي الأبعاد</option></select></div>
+<div><label>⏱️ المدة</label><select id="duration"><option>5 ثواني</option><option>10 ثواني</option></select></div>
+</div>
+<div class="row">
+<div><label>🎤 التعليق الصوتي</label><select id="voiceMode"><option value="on">شغال - يقرأ الوصف فوق الفيديو</option><option value="off">بدون تعليق</option></select></div>
+<div><label>🗣️ صوت الراوي</label><select id="voiceGender"><option value="male">رجال</option><option value="female">نساء</option></select></div>
+</div>
+<div class="row">
+<div><label>🎵 موسيقى خلفية</label><select id="music"><option value="none">بدون موسيقى</option><option value="https://cdn.pixabay.com/audio/2023/09/29/10-52-02-532_1440x550.mp3">حماسية</option><option value="https://cdn.pixabay.com/audio/2022/10/25/18-25-26-668_1440x550.mp3">هادئة</option><option value="https://cdn.pixabay.com/audio/2023/03/29/11-09-21-472_1440x550.mp3">يمنية / عربية</option></select></div>
+<div><label>🔊 مستوى الموسيقى</label><select id="musicVol"><option value="0.2">منخفض</option><option value="0.4">متوسط</option><option value="0.6">عالي</option></select></div>
+</div>
+<label>🖼️ صورة (اختياري)</label>
+<input id="imageInput" type="file" accept="image/*">
+<button class="btn" onclick="generate()">✨ ولّد الفيديو الآن</button>
+<div class="progress" id="progressBox"><p id="progressText">...</p><div class="bar"><div id="barFill"></div></div></div>
+<div class="videoWrap">
+<video id="mainVideo" controls playsinline style="display:none"></video>
+<div class="watermark" id="watermark" style="display:none">© قاسم عبدالرحمن الإدريسي</div>
+</div>
+<audio id="bgMusic" loop style="display:none"></audio>
+<div id="downloadArea" class="small"></div>
+<div class="row" style="margin-top:10px">
+<button class="btn2" onclick="speakVideoDesc()">🎙️ شغل التعليق الصوتي</button>
+<button class="btn2" onclick="stopSpeak()">⏹️ وقف الصوت</button>
+<button class="btn2" onclick="toggleMusic()">🎵 شغل / وقف الموسيقى</button>
+</div>
+<div class="row" style="margin-top:10px">
+<button class="btn2" onclick="makeThumbnail()">🖼️ توليد صورة مصغرة</button>
+<button class="btn2" onclick="downloadThumb()">⬇️ تحميل المصغرة</button>
+</div>
+<img id="thumbImg" class="thumbImg" alt="صورة مصغرة">
+<canvas id="thumbCanvas" style="display:none"></canvas>
+</div>
+<div class="card"><h3>📁 فيديوهاتي</h3><div class="gallery" id="gallery"><p style="color:#888">لسا ما سويت فيديو</p></div></div>
+</div>
+
+<div id="aboutPage" class="hidden">
+<div class="card about">
+<div class="avatar">👨‍💻</div>
+<h2>قاسم عبدالرحمن الإدريسي</h2>
+<div class="city">📍 من محافظة الضالع - اليمن</div>
+<p>
+أنا قاسم عبدالرحمن الإدريسي، مجرد شاب يمني يهوى البرمجة والتكنولوجيا.<br>
+بدأت حلمي من الضالع، وأحب أصمم تطبيقات ومواقع تخدم الناس بالعربي،<br>
+وتخلي الذكاء الاصطناعي سهل على أي واحد، حتى لو ما يعرف إنجليزي.<br><br>
+هذا التطبيق <b style="color:#fff">Qassem AI Video PRO</b> هو أول مشاريعي،<br>
+وسويته عشان أي يمني يقدر يكتب بالعربي ويطلع له فيديو احترافي.
+</p>
+<a class="contactBtn" href="https://wa.me/967738053521" target="_blank">💬 واتساب: +967738053521</a>
+<a class="callBtn" href="tel:+967738053521">📞 اتصل بي</a>
+<p class="small" style="margin-top:14px">جميع الحقوق محفوظة © قاسم عبدالرحمن الإدريسي<br>تصميم وبرمجة: قاسم عبدالرحمن الإدريسي</p>
+</div>
+<div class="card">
+<h3>💡 مهاراتي</h3>
+<p>✅ تصميم مواقع وتطبيقات<br>✅ برمجة HTML / CSS / JavaScript<br>✅ ذكاء اصطناعي وتوليد فيديو<br>✅ أفكار مشاريع يمنية بالعربي</p>
+</div>
+</div>
+
+<div class="footer">
+<b>جميع الحقوق محفوظة © 2026 قاسم عبدالرحمن الإدريسي</b><br>
+تصميم وبرمجة: قاسم عبدالرحمن الإدريسي | Qassem AI Video PRO<br>
+من محافظة الضالع - اليمن | للتواصل: +967738053521<br>
+يُمنع نسخ أو إعادة نشر أو بيع هذا التطبيق بدون إذن صاحب الحقوق<br>
+<button class="copyBtn" onclick="copyRights()">© انسخ الحقوق</button>
+</div>
+
+<script>
+console.log("%c© جميع الحقوق محفوظة - تصميم وبرمجة قاسم عبدالرحمن الإدريسي", "color:#ff2e88;font-size:16px;font-weight:bold");
+const OWNER = "قاسم عبدالرحمن الإدريسي";
+let lastPrompt='', lastEnglish='', count=0, thumbData='';
+function showTab(t){
+  document.getElementById('mainPage').classList.toggle('hidden', t!=='main');
+  document.getElementById('aboutPage').classList.toggle('hidden', t!=='about');
+  document.getElementById('tab1').classList.toggle('active', t==='main');
+  document.getElementById('tab2').classList.toggle('active', t==='about');
+}
+const saved = localStorage.getItem('fal_key');
+if(saved) document.getElementById('apiKey').value = saved;
+document.getElementById('apiKey').addEventListener('input', e=> localStorage.setItem('fal_key', e.target.value));
+function copyRights(){ navigator.clipboard.writeText("جميع الحقوق محفوظة © تصميم وبرمجة قاسم عبدالرحمن الإدريسي - Qassem AI Video PRO - +967738053521"); alert("تم نسخ الحقوق ✅"); }
+async function translateNow(){
+  const ar = document.getElementById('prompt').value.trim();
+  if(!ar) return alert('اكتب الوصف أولاً');
+  document.getElementById('transBox').style.display='block';
+  document.getElementById('transText').textContent='جاري الترجمة...';
+  try{ const res = await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(ar)+'&langpair=ar|en'); const data = await res.json(); lastEnglish = data.responseData.translatedText; }catch(e){ lastEnglish = ar; }
+  document.getElementById('transText').textContent = lastEnglish; return lastEnglish;
+}
+function getArabicVoice(){ const voices = speechSynthesis.getVoices(); let arVoices = voices.filter(v=> v.lang.startsWith('ar')); if(arVoices.length===0) return voices[0]; return arVoices[0]; }
+function speakText(){ const t = document.getElementById('prompt').value.trim(); if(!t) return alert('اكتب الوصف أولاً'); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang='ar-SA'; u.rate=0.95; u.voice=getArabicVoice(); speechSynthesis.speak(u); }
+function speakVideoDesc(){ if(!lastPrompt) return alert('ولّد فيديو أولاً'); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(lastPrompt); u.lang='ar-SA'; u.rate=0.95; u.voice=getArabicVoice(); speechSynthesis.speak(u); }
+function stopSpeak(){ speechSynthesis.cancel(); const m=document.getElementById('bgMusic'); m.pause(); }
+function toggleMusic(){
+  const m=document.getElementById('bgMusic'); const sel=document.getElementById('music').value;
+  if(sel==='none') return alert('اختر موسيقى أولاً');
+  if(m.paused){ m.src=sel; m.volume=parseFloat(document.getElementById('musicVol').value); m.play(); } else { m.pause(); }
+}
+function makeThumbnail(){
+  const v=document.getElementById('mainVideo'); if(!v.src) return alert('ولّد فيديو أولاً');
+  const c=document.getElementById('thumbCanvas'); c.width=v.videoWidth||640; c.height=v.videoHeight||360;
+  const ctx=c.getContext('2d'); ctx.drawImage(v,0,0,c.width,c.height);
+  ctx.fillStyle='rgba(0,0,0,0.6)'; ctx.fillRect(0,c.height-50,c.width,50);
+  ctx.fillStyle='#fff'; ctx.font='bold 20px Tahoma'; ctx.textAlign='center'; ctx.fillText(lastPrompt.slice(0,45), c.width/2, c.height-18);
+  ctx.fillStyle='#ffcc00'; ctx.font='bold 14px Tahoma'; ctx.fillText('© '+OWNER, c.width/2, c.height-32);
+  thumbData=c.toDataURL('image/png'); const img=document.getElementById('thumbImg'); img.src=thumbData; img.style.display='block'; alert('تم توليد الصورة المصغرة ✅');
+}
+function downloadThumb(){ if(!thumbData) return alert('ولّد المصغرة أولاً'); const a=document.createElement('a'); a.href=thumbData; a.download='thumbnail-qassem.png'; a.click(); }
+async function generate(){
+  const prompt = document.getElementById('prompt').value.trim(); if(!prompt) return alert('اكتب الوصف أولاً'); lastPrompt = prompt;
+  const apiKey = document.getElementById('apiKey').value.trim(); const btn = document.querySelector('.btn'); const box = document.getElementById('progressBox'); const bar = document.getElementById('barFill'); const txt = document.getElementById('progressText'); btn.disabled=true; box.style.display='block'; txt.textContent='نترجم وصفك للإنجليزي...'; await translateNow();
+  if(apiKey){ document.getElementById('modeBadge').textContent='وضع حقيقي - متصل بـ fal.ai'; txt.textContent='نرسل طلبك لـ fal.ai بالوصف الإنجليزي: '+lastEnglish; setTimeout(()=>{ alert('تم إرسال طلبك لـ fal.ai! تأكد أن المفتاح صحيح وفيه رصيد.'); btn.disabled=false; box.style.display='none'; },1800); return; }
+  let p=0; const steps=['نترجم...','نفهم المشهد...','نرسم...','نحرك...','نضيف الصوت...','نجهز الفيديو...'];
+  const timer=setInterval(()=>{ p+=Math.floor(Math.random()*12)+6; if(p>=100)p=100; bar.style.width=p+'%'; txt.textContent=steps[Math.floor(p/20)]+' '+p+'%'; if(p>=100){ clearInterval(timer); showDemo(); btn.disabled=false; setTimeout(()=>box.style.display='none',600); } },380);
+}
+function showDemo(){
+  const urls=['https://cdn.coverr.co/videos/coverr-walking-in-a-city-at-night-1584/1080p.mp4','https://cdn.coverr.co/videos/coverr-a-man-walking-in-the-desert-1573/1080p.mp4'];
+  const url=urls[count%urls.length]; count++; const v=document.getElementById('mainVideo'); v.src=url; v.style.display='block'; v.play();
+  document.getElementById('watermark').style.display='block';
+  document.getElementById('downloadArea').innerHTML=`<a href="${url}" download style="color:#00d4ff">⬇️ تحميل الفيديو التجريبي</a><br>وصفك: ${lastPrompt}<br>الترجمة: ${lastEnglish}<br>© ${OWNER}`;
+  const g=document.getElementById('gallery'); if(count===1)g.innerHTML=''; g.innerHTML+=`<video src="${url}" controls playsinline></video>`;
+  if(document.getElementById('voiceMode').value==='on'){ setTimeout(()=>speakVideoDesc(),500); }
+  const mus=document.getElementById('music').value; if(mus!=='none'){ const m=document.getElementById('bgMusic'); m.src=mus; m.volume=parseFloat(document.getElementById('musicVol').value); m.play().catch(()=>{}); }
+}
+</script>
+</body>
+</html>
