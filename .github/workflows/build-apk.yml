@@ -1,0 +1,106 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Android platform files
+        run: |
+          SDKM="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin | head -1)/sdkmanager"
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+
+      - name: Copy web app files
+        run: |
+          mkdir -p "$RUNNER_TEMP/wrap/www"
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec cp -r {} "$RUNNER_TEMP/wrap/www/" \;
+          ls -la "$RUNNER_TEMP/wrap/www"
+
+      - name: Create Capacitor Android project
+        working-directory: ${{ runner.temp }}/wrap
+        run: |
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.qassem.aivideopro",
+            "appName": "Qassem AI Video PRO",
+            "webDir": "www"
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+
+      - name: Check internet permission
+        working-directory: ${{ runner.temp }}/wrap
+        run: |
+          MF=android/app/src/main/AndroidManifest.xml
+          if ! grep -q 'android.permission.INTERNET' "$MF"; then
+            sed -i 's|<manifest xmlns:android="http://schemas.android.com/apk/res/android">|&\n    <uses-permission android:name="android.permission.INTERNET" />|' "$MF"
+          fi
+          grep -n 'permission' "$MF"
+
+      - name: Set app icons
+        working-directory: ${{ runner.temp }}/wrap
+        run: |
+          command -v convert >/dev/null || (sudo apt-get update -y >/dev/null && sudo apt-get install -y imagemagick >/dev/null)
+          RES=android/app/src/main/res
+          rm -rf "$RES/mipmap-anydpi-v26"
+          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d="${pair%%:*}"
+            s="${pair##*:}"
+            mkdir -p "$RES/mipmap-$d"
+            convert "$GITHUB_WORKSPACE/icon-512.png" -resize "${s}x${s}" "$RES/mipmap-$d/ic_launcher.png"
+            cp "$RES/mipmap-$d/ic_launcher.png" "$RES/mipmap-$d/ic_launcher_round.png"
+            cp "$RES/mipmap-$d/ic_launcher.png" "$RES/mipmap-$d/ic_launcher_foreground.png"
+          done
+          ls -la "$RES/mipmap-xxxhdpi"
+
+      - name: Build debug APK
+        working-directory: ${{ runner.temp }}/wrap/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/Qassem-AI-Video-PRO.apk"
+          ls -la "$RUNNER_TEMP/Qassem-AI-Video-PRO.apk"
+
+      - name: Publish release with APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="apk-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" "$RUNNER_TEMP/Qassem-AI-Video-PRO.apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Qassem AI Video PRO - Android APK ($TAG)" \
+            --notes "Android app file for Qassem AI Video PRO. Download the APK on your phone and install it. The app needs internet." \
+            --latest
