@@ -44,6 +44,11 @@ video{width:100%;border-radius:16px;margin-top:12px;background:#000}
 .copyBtn{background:#ff2e88;color:#fff;border:0;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:bold;margin-top:8px}
 .hidden{display:none}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b3fd8">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </head>
 <body>
 <div class="header">
